@@ -1,3 +1,8 @@
+
+bm25_db
+structure.txt
+faiss_db
+.vscode
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -221,3 +226,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MedCite generated files
+chroma_db/
