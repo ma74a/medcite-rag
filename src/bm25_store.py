@@ -13,7 +13,11 @@ class BM25Store:
         self.db_path = db_path
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
 
-        self.connection = sqlite3.connect(self.db_path)
+        # Streamlit can run reruns on different threads; the connection is
+        # serialised by the UI service, so allow cross-thread access.
+        self.connection = sqlite3.connect(
+            self.db_path, check_same_thread=False
+        )
         self.connection.row_factory = sqlite3.Row
 
         self._create_tables()
