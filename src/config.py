@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 
@@ -15,24 +14,20 @@ class Config:
 
     # Paths
     BASE_DIR = BASE_DIR
-    DATASET_DIR = BASE_DIR / "dataset"
-
-    DOCUMENTS_DIR = Path(
-        "/home/etman/etman/medcite-rag/dataset/textbooks/en"
-    )
-
-    EVALUATION_DATA_DIR = Path(
-        "/home/etman/etman/medcite-rag/dataset/questions/US"
-    )
-
-    CHROMA_DIR = BASE_DIR / "chroma_db"
+    DOCUMENTS_DIR = BASE_DIR / "dataset" / "textbooks" / "en"
+    EVALUATION_DATA_DIR = BASE_DIR / "dataset" / "questions" / "US"
+    FAISS_DIR = BASE_DIR / "faiss_db"
+    BM25_DB_PATH = BASE_DIR / "bm25_db" / "medical_chunks.db"
 
     # API
     GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
     LLM_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
-    # Embeddings
-    EMBEDDING_MODEL = "models/gemini-embedding-001"
+    # Used by the legacy Gemini embedding implementation.
+    EMBEDDING_MODEL = "gemini-embedding-001"
+
+    # Ingestion: persist progress every N chunks so a failed run can resume.
+    INGEST_CHUNK_BATCH_SIZE = int(os.getenv("INGEST_CHUNK_BATCH_SIZE", "500"))
 
     # Text splitting
     CHUNK_SIZE = 1000
@@ -40,26 +35,6 @@ class Config:
 
     # Retrieval
     TOP_K = 4
-    COLLECTION_NAME = "medical_textbooks"
-
-    @classmethod
-    def validate(cls):
-        """Validate required configuration and dataset paths."""
-
-        if not cls.GEMINI_API_KEY:
-            raise ValueError("GEMINI_API_KEY is missing from .env")
-
-        if not cls.DOCUMENTS_DIR.exists():
-            raise FileNotFoundError(
-                f"Textbooks directory not found: {cls.DOCUMENTS_DIR}"
-            )
-
-        if not cls.EVALUATION_DATA_DIR.exists():
-            raise FileNotFoundError(
-                f"Evaluation directory not found: {cls.EVALUATION_DATA_DIR}"
-            )
-
-        cls.CHROMA_DIR.mkdir(parents=True, exist_ok=True)
 
 
 # Shared configuration instance
