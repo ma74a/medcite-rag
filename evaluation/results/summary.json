@@ -1,0 +1,29 @@
+{
+    "sample_size": 2,
+    "random_seed": 42,
+    "baseline": {
+        "experiment": "Closed-book",
+        "total_questions": 2,
+        "correct": 2,
+        "accuracy": 1.0,
+        "refusals": 0,
+        "refusal_rate": 0.0,
+        "accuracy_on_answered": 1.0
+    },
+    "rag": {
+        "experiment": "RAG",
+        "total_questions": 2,
+        "correct": 0,
+        "accuracy": 0.0,
+        "refusals": 2,
+        "refusal_rate": 1.0,
+        "accuracy_on_answered": 0.0
+    },
+    "comparison": {
+        "baseline_accuracy": 1.0,
+        "rag_accuracy": 0.0,
+        "accuracy_improvement": -1.0,
+        "baseline_refusal_rate": 0.0,
+        "rag_refusal_rate": 1.0
+    }
+}
