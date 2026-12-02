@@ -18,3 +18,17 @@ class Question(BaseModel):
     question: str
     expected_answer: str | None = None
     source: str | None = None
+
+
+class Citation(BaseModel):
+    chunk_id: str
+    source: str
+
+
+class RAGResponse(BaseModel):
+    question: str
+    answer: str
+    citations: list[Citation] = Field(default_factory=list)
+    retrieved_chunks: int = 0
+    refused: bool = False
+
