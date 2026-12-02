@@ -13,10 +13,10 @@ from src.schemas import Chunk
 class VectorStore:
     """Manage the medical textbook FAISS vector index."""
 
-    def __init__(self):
+    def __init__(self, index_dir: Path | None = None):
         self.embedding_model = MedCPTEmbeddings(batch_size=8)
 
-        self.index_dir = config.FAISS_DIR
+        self.index_dir = Path(index_dir) if index_dir else config.FAISS_DIR
         self.index_dir.mkdir(parents=True, exist_ok=True)
 
         self.vector_store = None
